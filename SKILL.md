@@ -88,7 +88,3 @@ python3 -c "import re,sys; b=open(sys.argv[1]).read().split('<body>')[1].split('
 ```
 
 The two counts must be equal. A mismatch means a diagram-wrap (or other block) lost its `</div>` — walk the diagram blocks to find it. Run this check after every write or edit to an explainer.
-
-## Reference example
-
-A working full file: `/Users/samhaskell/google-cloud/artemis/docs/harness-explainer.html`. Mirror its structure and length when in doubt.
