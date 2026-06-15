@@ -22,9 +22,11 @@ Single-page HTML explainer. Slim CSS, Mermaid via CDN, diagrams are pan/zoom-abl
 
 The CSS and JS that power the explainer live as **separate files in this skill directory**. Read them and paste verbatim — don't reconstruct from memory, don't paraphrase, don't trim "to save space". Past failures: agent trimmed `toggleFullscreen` and the Escape handler when re-typing the JS inline. Externalising them prevents that.
 
-1. **Read** `~/.claude/skills/explainer-html/explainer.css`. Paste its contents inside `<style>...</style>`.
-2. **Read** `~/.claude/skills/explainer-html/explainer.js`. Paste inside the inline `<script>...</script>` that comes after the panzoom + mermaid CDN tags.
-3. For each diagram, **Read** `~/.claude/skills/explainer-html/diagram-block.html` and copy the block. Replace the placeholder mermaid source between the `data-mermaid="..."` quotes with the diagram you want.
+Paths below use `${CLAUDE_SKILL_DIR}`, which resolves to this skill's directory wherever it's installed (personal, project, or plugin).
+
+1. **Read** `${CLAUDE_SKILL_DIR}/explainer.css`. Paste its contents inside `<style>...</style>`.
+2. **Read** `${CLAUDE_SKILL_DIR}/explainer.js`. Paste inside the inline `<script>...</script>` that comes after the panzoom + mermaid CDN tags.
+3. For each diagram, **Read** `${CLAUDE_SKILL_DIR}/diagram-block.html` and copy the block. Replace the placeholder mermaid source between the `data-mermaid="..."` quotes with the diagram you want.
 4. Run the div-balance check (see "Multiple diagrams" below) after writing the file.
 
 ## HTML scaffold
