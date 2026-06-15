@@ -1,19 +1,23 @@
 ---
 name: explainer-html
-description: Write a single-page HTML explainer with pannable/zoomable Mermaid diagrams. Use when the user asks for an "explainer", "schema diagram doc", "writeup with diagrams", or wants to document a system/flow/schema in a shareable HTML file.
+description: Write a single-page HTML explainer with optional pannable/zoomable Mermaid diagrams. Use when the user asks for an "explainer", "schema diagram doc", "writeup with diagrams", or wants to document a system/flow/schema in a shareable HTML file.
 ---
 
 # Explainer HTML
 
 **End by running `open <path>` to view it locally. Never invoke `/serve-html` — that's a separate user-initiated command.**
 
-Single-page HTML explainer. Slim CSS, Mermaid via CDN, diagrams are pan/zoom-able (panzoom@9). One file, no build step. Lives in `docs/` (or wherever the user says).
+Single-page HTML explainer. Slim CSS, one file, no build step. Lives in `docs/` (or wherever the user says). Diagrams are optional: when one helps, it's Mermaid via CDN and pan/zoom-able (panzoom@9).
 
 ## Principles
 
-- **Concise at the right level.** Lead with what the thing *is* and why it exists. Then schema. Then flow. Then edge cases / gotchas. Skip what a curious reader can derive.
-- **Short.** Aim for ~150 lines total. Don't write paragraphs when a table or bullet list works.
-- **Pick the right Mermaid type.** `erDiagram` for schema, `flowchart LR` for processes (LR usually beats TD for width), `sequenceDiagram` for cross-system call flows.
+Write for a fast, sharp reader who holds little in their head at once. That means: the point first, small chunks, nothing to memorise, no filler. Concretely:
+
+- **Conclusion first.** Open the doc with what the thing *is* and why it exists; open each section with its takeaway, then the detail. Order: identity → schema → flow → edge cases / gotchas. Skip what this reader can derive.
+- **Each section stands on its own.** Don't make the reader carry a fact from three sections back to follow this one. Restate the single word they need instead of pointing them backward.
+- **Scannable over prose.** Short chunks. Tables and bullet lists beat paragraphs. One idea per bullet, with the word that carries it in **bold** so the eye lands on it. Aim for ~150 lines total.
+- **Plain, direct words.** Say the thing. Cut any sentence that only sets up the next one. No filler or hedges ("it's worth noting", "that said", "the reality is", "here's the thing"), and no dressing a claim up as candour ("let's be honest", "the hard/honest truth", "load-bearing", and the rest of that family).
+- **Diagram only when it pays its way.** Reach for one only when it shows structure prose handles badly — schema relationships (`erDiagram`), branching or multi-step flow (`flowchart LR`, which usually beats TD for width), or cross-system call order (`sequenceDiagram`). A plain list, a short linear process, or anything simple wants a table or bullets, not a diagram. Never add one just to have one; a text-only explainer is fine.
 - **Wide.** `body { max-width: 1100px }`. Mermaid `useMaxWidth: false` so wide diagrams aren't squished — pan/zoom handles overflow.
 - **No emojis** unless the user asks. No comment-noise in the HTML.
 - **Don't invent.** If a fact isn't in the code/schema/conversation, leave it out — don't fill gaps with plausible-sounding lore.
@@ -25,13 +29,13 @@ The CSS and JS that power the explainer live as **separate files in this skill d
 Paths below use `${CLAUDE_SKILL_DIR}`, which resolves to this skill's directory wherever it's installed (personal, project, or plugin).
 
 1. **Read** `${CLAUDE_SKILL_DIR}/explainer.css`. Paste its contents inside `<style>...</style>`.
-2. **Read** `${CLAUDE_SKILL_DIR}/explainer.js`. Paste inside the inline `<script>...</script>` that comes after the panzoom + mermaid CDN tags.
-3. For each diagram, **Read** `${CLAUDE_SKILL_DIR}/diagram-block.html` and copy the block. Replace the placeholder mermaid source between the `data-mermaid="..."` quotes with the diagram you want.
+2. **Diagrams only:** **Read** `${CLAUDE_SKILL_DIR}/explainer.js` and paste inside the inline `<script>...</script>` after the panzoom + mermaid CDN tags. With no diagrams, skip this and drop those tags too (see scaffold).
+3. **Per diagram:** **Read** `${CLAUDE_SKILL_DIR}/diagram-block.html` and copy the block. Replace the placeholder mermaid source between the `data-mermaid="..."` quotes with the diagram you want.
 4. Run the div-balance check (see "Multiple diagrams" below) after writing the file.
 
 ## HTML scaffold
 
-Use this shell and splice in the three sibling files:
+Use this shell and splice in the sibling files. **No diagrams? Drop the two CDN `<script>` tags and the inline `explainer.js` block** — they exist only to render and pan/zoom diagrams. Keep the CSS.
 
 ```html
 <!doctype html>
